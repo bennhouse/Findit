@@ -1,0 +1,5 @@
+.build/
+build/
+signing/
+*.dmg
+.DS_Store
