@@ -56,7 +56,7 @@ scripts/build-app.sh               # compila, firma ad hoc, installa in /Applica
 NO_INSTALL=1 scripts/build-app.sh  # solo build/Scova.app
 ```
 
-- Schede: ⌘T nuova, ⌘W chiude; chiudendo l'ultima si chiude la finestra ma l'app resta aperta (⌘T o File > Nuova scheda la riapre su una scheda nuova, ⌘Q esce). ⌥⌘] / ⌥⌘[ e ⌃Tab per spostarsi, ⌘1-9 per scegliere. Doppio clic sulla barra: quello impostato nel sistema.
+- Schede: ⌘T nuova, ⌘W chiude; chiudendo l'ultima si chiude la finestra ma l'app resta aperta (⌘T o File > Nuova scheda la riapre su una scheda nuova, ⌘Q esce). ⌥⌘] / ⌥⌘[ e ⌃Tab per spostarsi, ⌘1-9 per scegliere. Le schede si riordinano trascinandole; la parte vuota della barra sposta la finestra. Doppio clic sulla barra: quello impostato nel sistema.
 - Risultati in gruppi: Nuovi (dopo un Aggiorna), Migliori, Con problemi, Prezzo sospetto, e chiusi Probabili accessori, Solo nella descrizione, Deboli. Ordine per rilevanza, prezzo o data. Clic su un annuncio: si apre nel browser di sistema.
 - Il titolo della ricerca (in alto a sinistra) si modifica con un clic: Invio cerca il nuovo nome nella stessa scheda (la voce di cronologia del nome vecchio resta), Esc annulla.
 - **Etichette sulle foto** ("cartoncino", `Badges.swift`): attributi letti dai dati del sito e dalle parole dell'annuncio in 8 lingue (`ScovaCore/Traits.swift`): non in vendita, non spedisce, per ricambi, guasto segnalato, incompleto, negozio, valuta scambi, garanzia o scontrino, scatola originale, mai usato. Al massimo quattro per foto, prima i problemi; "per ricambi", "guasto" e "non in vendita" spostano l'annuncio in "Con problemi". Le frasi negate ("non è rotto", "garanzia scaduta") non contano.

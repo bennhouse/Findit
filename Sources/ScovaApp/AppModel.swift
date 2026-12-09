@@ -258,6 +258,13 @@ final class AppModel {
         }
     }
 
+    /// Moves a tab dragged in the strip to `destination` (its index once moved).
+    func moveTab(_ id: UUID, to destination: Int) {
+        guard let from = tabs.firstIndex(where: { $0.id == id }) else { return }
+        let tab = tabs.remove(at: from)
+        tabs.insert(tab, at: min(max(destination, 0), tabs.count))
+    }
+
     /// The window was closed (last tab, ⌘W or the close button): its searches stop, and the
     /// next window opens on a fresh start page.
     func windowClosed() {
