@@ -22,6 +22,9 @@ struct ScovaCommands: Commands {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button("Informazioni su Findit") { Self.about() }
+        }
         CommandGroup(replacing: .newItem) {
             Button("Nuova scheda") {
                 // With the window closed, ⌘T opens it again; if miniaturized, restores it first.
@@ -57,6 +60,23 @@ struct ScovaCommands: Commands {
                 }
             }
         }
+    }
+}
+
+extension ScovaCommands {
+    /// The standard About panel (name, icon, version and copyright from Info.plist) with a few
+    /// lines on what the app does.
+    @MainActor static func about() {
+        let centred = NSMutableParagraphStyle()
+        centred.alignment = .center
+        let credits = NSAttributedString(string:
+            "Cerca un prodotto usato su Subito e Vinted, prova più grafie del nome e tiene solo gli annunci " +
+            "che sono davvero quel prodotto, con accessori e annunci sospetti messi da parte.\n\n" +
+            "Tutto resta sul Mac: cronologia, liste e gusti non lasciano il computer.",
+            attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor,
+                         .paragraphStyle: centred])
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+        NSApp.activate()
     }
 }
 

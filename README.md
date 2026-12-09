@@ -1,4 +1,4 @@
-# Findit (ex Scova)
+# Findit
 
 App macOS che cerca un prodotto usato su Subito, Vinted ed eBay, prova più grafie del nome e tiene solo gli annunci che sono davvero quel prodotto.
 
@@ -45,7 +45,7 @@ Se un sito chiede una verifica umana, la ricerca su quel sito si ferma con `need
 
 ## App
 
-Si chiama **Findit** (`/Applications/Findit.app`); prima si chiamava Scova. Il codice, la cartella del progetto, l'identificativo `local.scova.Scova` e le cartelle dei dati (`~/Library/Application Support/Scova`, cache) restano col vecchio nome, così cronologia, preferenze e finestra restano.
+Si chiama **Findit** (`/Applications/Findit.app`). Nel codice i moduli si chiamano ancora `ScovaCore` e `ScovaApp`, e l'identificativo (`local.scova.Scova`) e le cartelle dei dati (`~/Library/Application Support/Scova`, cache) non cambiano, così cronologia, preferenze e finestra restano.
 
 Icona: la fa il generatore comune della suite, che segue i canoni di "Linee guida icone - Reeder.md" in Selfmade Utilities:
 - `swift "../Selfmade Utilities/IconKit/Reeder/make-icon.swift" cart.fill 29 icona.png 0.56`;
@@ -53,7 +53,8 @@ Icona: la fa il generatore comune della suite, che segue i canoni di "Linee guid
 
 ```bash
 scripts/build-app.sh               # compila, firma ad hoc, installa in /Applications e apre
-NO_INSTALL=1 scripts/build-app.sh  # solo build/Scova.app
+NO_INSTALL=1 scripts/build-app.sh  # solo build/Findit.app
+scripts/make-dmg.sh                # app universale (Apple Silicon + Intel) in build/Findit-<versione>.dmg, senza installare
 ```
 
 - Schede: ⌘T nuova, ⌘W chiude; chiudendo l'ultima si chiude la finestra ma l'app resta aperta (⌘T o File > Nuova scheda la riapre su una scheda nuova, ⌘Q esce). ⌥⌘] / ⌥⌘[ e ⌃Tab per spostarsi, ⌘1-9 per scegliere. Le schede si riordinano trascinandole; la parte vuota della barra sposta la finestra. Doppio clic sulla barra: quello impostato nel sistema.

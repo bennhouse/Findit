@@ -1,4 +1,4 @@
-# Scova e i modelli linguistici: resoconto e proposta
+# Findit e i modelli linguistici: resoconto e proposta
 
 Dicembre 2026. Solo resoconto e proposta: nessun codice scritto, nessun modello scaricato.
 
