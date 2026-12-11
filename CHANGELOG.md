@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1
 
+- Search fields, menus and other raised controls with a lighter edge and a softer shadow, as in the rest of the suite.
 - Findit > Informazioni su Findit: the About panel, with a few lines on what the app does.
 - `scripts/make-dmg.sh` builds the installer, `build/Findit-<version>.dmg`: a universal app (Apple Silicon + Intel) with the suite's window (Findit on the left, Applications on the right, "Trascina Findit nella cartella Applicazioni").
 - The "ex Scova" wording is gone; the copyright reads "© 2026 bennhouse".

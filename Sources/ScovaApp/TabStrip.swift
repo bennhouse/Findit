@@ -35,8 +35,34 @@ struct TabStrip: View {
                     .contentShape(Rectangle())
                     .gesture(WindowDragGesture())
                     .onTapGesture(count: 2) { WindowChrome.doubleClick() }
-                // The line under the strip runs behind the tabs: the selected one covers it and
-                // joins the page.
+
+                // Under the pointer, an unselected tab shows the selected one's own shape (same
+                // top, corners and feet) in a faint tint. Drawn behind the bottom hairline and the
+                // selected tab's sheet so its feet never overlap the active tab.
+                HStack(spacing: 0) {
+                    ForEach(Array(model.tabs.enumerated()), id: \.element.id) { index, tab in
+                        let width = max(0, clampedSlot * tab.presence)
+                        let showHover = drag == nil && hoveredID == tab.id && tab.id != model.selectedID && !tab.closing
+                        Color.clear
+                            .frame(width: width, height: WindowChrome.stripHeight - 6)
+                            .background(alignment: .leading) {
+                                ChromeTabShape()
+                                    .fill(Color.primary.opacity(0.05))
+                                    .frame(width: width + 2 * ChromeTabShape.foot, height: WindowChrome.stripHeight - 6)
+                                    .offset(x: -ChromeTabShape.foot)
+                                    .opacity(showHover ? min(1, width / 24) : 0)
+                                    .animation(Motion.hover, value: showHover)
+                            }
+                            .transition(.identity)
+                            .offset(x: dragOffset(for: index, slot: clampedSlot))
+                    }
+                }
+                .padding(.leading, leadingInset)
+                .frame(height: WindowChrome.stripHeight, alignment: .bottom)
+                .allowsHitTesting(false)
+
+                // The line under the strip runs behind the selected tab: the selected one covers
+                // it and joins the page.
                 VStack { Spacer(); Hairline() }
                     .allowsHitTesting(false)
 
@@ -324,18 +350,6 @@ private struct TabButton: View {
             .opacity(contentOpacity)
         }
         .frame(width: max(0, width), height: WindowChrome.stripHeight - 6)
-        // Under the pointer, an unselected tab shows the selected one's own shape (same top,
-        // corners and feet) in a faint tint.
-        .background(alignment: .leading) {
-            ChromeTabShape()
-                .fill(Color.primary.opacity(0.05))
-                .frame(width: max(0, width) + 2 * ChromeTabShape.foot, height: WindowChrome.stripHeight - 6)
-                .offset(x: -ChromeTabShape.foot)
-                .opacity(!selected && hover ? 1 : 0)
-                .animation(Motion.hover, value: hover)
-                .animation(Motion.hover, value: selected)
-                .allowsHitTesting(false)
-        }
         .background(alignment: .leading) {
             if lifted {
                 SelectedTabBackground()

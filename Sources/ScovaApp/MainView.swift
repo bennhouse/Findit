@@ -16,14 +16,23 @@ struct MainView: View {
                 }
             ZStack {
                 // Every tab stays alive (scroll position, running search); only the selected
-                // one is visible.
+                // one is visible. Switching cuts cleanly with no cross-fade so two tabs are
+                // never seen superimposed during a transition.
                 ForEach(model.tabs) { tab in
                     let isSelected = tab.id == model.selectedID
                     TabContent(model: model, tab: tab, isSelected: isSelected)
-                        .opacity(isSelected ? 1 : 0)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.page)
+                        .zIndex(isSelected ? 1 : 0)
                         .allowsHitTesting(isSelected)
                         .accessibilityHidden(!isSelected)
-                        .animation(.easeInOut(duration: 0.16), value: isSelected)
+                        .transition(.identity)
+                        .transaction { t in
+                            t.animation = nil
+                            t.disablesAnimations = true
+                        } body: { view in
+                            view.opacity(isSelected ? 1 : 0)
+                        }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
