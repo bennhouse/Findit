@@ -3,3 +3,6 @@ build/
 signing/
 *.dmg
 .DS_Store
+
+# Internal notes, kept local
+LLM - resoconto e proposta.md

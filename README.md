@@ -1,5 +1,7 @@
 # Findit
 
+**Stato:** Esperimento · fa parte di [Selfmade Utilities](https://github.com/bennhouse)
+
 App macOS che cerca un prodotto usato su Subito, Vinted ed eBay, prova più grafie del nome e tiene solo gli annunci che sono davvero quel prodotto.
 
 Stato: motore di ricerca, comando di test e **app con interfaccia a schede** (Subito e Vinted). Analisi dei "catch" ed eBay arrivano dopo.
